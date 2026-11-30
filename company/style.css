@@ -33,3 +33,5 @@ footer a{color:var(--muted)}
 .swatch{display:flex;align-items:center;gap:10px;font-size:14px}
 .swatch i{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);flex:none}
 .swatch small{display:block;color:var(--muted);font-size:12px}
+.swatches{flex-direction:column}
+.swatch small{line-height:1.5}
