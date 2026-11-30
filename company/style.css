@@ -23,3 +23,13 @@ h2{font-size:20px;margin:32px 0 12px}
 a{color:var(--accent)}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px;line-height:1.8}
 footer a{color:var(--muted)}
+.ci-logo{display:flex;justify-content:center;padding:12px 0 20px}
+.ci-logo img{width:100%;max-width:360px;height:auto}
+.ci-list{list-style:none;padding:0;margin:8px 0 0}
+.ci-list li{padding:10px 0;border-top:1px solid var(--line)}
+.ci-list li:first-child{border-top:0}
+.ci-list b{display:block;margin-bottom:2px}
+.swatches{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.swatch{display:flex;align-items:center;gap:10px;font-size:14px}
+.swatch i{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);flex:none}
+.swatch small{display:block;color:var(--muted);font-size:12px}
