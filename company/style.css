@@ -24,7 +24,7 @@ a{color:var(--accent)}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px;line-height:1.8}
 footer a{color:var(--muted)}
 .ci-logo{display:flex;justify-content:center;padding:12px 0 20px}
-.ci-logo img{width:100%;max-width:360px;height:auto}
+.ci-logo img{width:100%;max-width:240px;height:auto}
 .ci-list{list-style:none;padding:0;margin:8px 0 0}
 .ci-list li{padding:10px 0;border-top:1px solid var(--line)}
 .ci-list li:first-child{border-top:0}
