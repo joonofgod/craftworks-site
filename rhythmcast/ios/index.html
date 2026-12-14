@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  /**
+   * @description
+   * <pre>
+   * 리듬예보 광고 랜딩 페이지 (국내 2차 메타 광고, iOS 트래픽 광고 도착 페이지).
+   *  - 자동 이동 없이, 사람이 버튼을 눌러 App Store(또는 Google Play)로 간다.
+   *    (메타 광고 정책의 "시스템 우회"로 보이지 않게, 사람과 검사기에게 같은 화면을 보여 줌)
+   *  - 추적 스크립트·쿠키 없음. 기기 종류에 따라 버튼 순서만 바꾼다.
+   *  - 검색 노출은 막는다(noindex). 광고에서만 들어오는 페이지.
+   * </pre>
+   * @Method : (정적 HTML)
+   * @author : leewonjoon <joonofgod@naver.com>
+   * @date : 2026.12.14
+   **/
+-->
+<meta name="robots" content="noindex">
+<title>리듬예보 - 오늘 내 컨디션, 날씨처럼</title>
+<meta name="description" content="얼굴 30초로 보는 오늘의 컨디션, 바이오 예보, 오늘의 운세. 회원가입 없이 무료.">
+<meta property="og:title" content="리듬예보 - 오늘 내 컨디션, 날씨처럼">
+<meta property="og:description" content="얼굴 30초 · 바이오 예보 · 오늘의 운세. 회원가입 없이 무료.">
+<meta property="og:image" content="https://rhythmcast.craftworks.kr/ios/preview.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<style>
+/* 1. 색상: 앱 기본 테마(노랑 #FFC93C, 주황 #FF7A00)와 맞춤 */
+:root{--bg:#FFC93C;--card:#FFFFFF;--ink:#3D2B1F;--muted:#6B5240;--accent:#FF7A00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:480px;margin:0 auto;padding:28px 20px 40px;text-align:center}
+/* 2. 상단: 아이콘 + 앱 이름 + 한 줄 소개 */
+.icon{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 18px rgba(90,50,0,.18)}
+h1{font-size:30px;margin:14px 0 4px}
+.lead{font-size:18px;font-weight:700;margin:0 0 14px}
+/* 3. 기능 칩 */
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.chips span{background:#fff;color:var(--accent);font-weight:800;font-size:15px;padding:6px 14px;border-radius:999px}
+/* 4. 미리 보기 그림 (버튼 아래) */
+.preview{width:86%;border-radius:20px;display:block;margin:20px auto 0}
+/* 5. 다운로드 버튼 (기기에 맞는 버튼이 위로) */
+.btns{display:flex;flex-direction:column;gap:10px}
+.btn{display:block;padding:16px;border-radius:16px;font-size:18px;font-weight:800;text-decoration:none}
+.btn.main{background:var(--accent);color:#fff}
+.btn.sub{background:#fff;color:var(--ink)}
+ul{list-style:none;padding:0;margin:20px 0 0;text-align:left;background:var(--card);border-radius:16px;padding:16px 18px}
+li{padding:4px 0}
+.note{color:var(--muted);font-size:13px;margin-top:18px}
+footer{color:var(--muted);font-size:12px;margin-top:10px}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="/apple-touch-icon.png?v=2" alt="리듬예보 앱 아이콘" width="96" height="96">
+  <h1>리듬예보</h1>
+  <p class="lead">오늘 내 컨디션, 날씨처럼 미리 보기</p>
+  <div class="chips"><span>얼굴 30초</span><span>바이오 예보</span><span>오늘의 운세</span></div>
+  <!-- 6. 버튼: 기본은 App Store가 위. 안드로이드 기기면 아래 스크립트가 Google Play를 위로 올림 -->
+  <div class="btns" id="btns">
+    <a class="btn main" id="ios" href="https://apps.apple.com/kr/app/id6830948768">App Store에서 무료로 받기</a>
+    <a class="btn sub" id="android" href="https://play.google.com/store/apps/details?id=com.rhythmforecast.app&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dpaid%26utm_campaign%3Dkr_2612%26utm_content%3Dlanding_ios">Google Play에서 받기</a>
+  </div>
+
+  <img class="preview" src="preview.jpg" alt="결과는 날씨 아이콘으로, 이번 주 리듬 예보까지" width="640" height="696">
+
+  <ul>
+    <li>📱 회원가입 없이, 얼굴만 비추고 30초</li>
+    <li>☀️ 결과는 날씨 아이콘으로, 이번 주 리듬 예보까지</li>
+    <li>🔒 기록은 내 폰에만 저장돼요</li>
+    <li>🔮 리듬·별자리·띠로 보는 오늘의 운세</li>
+  </ul>
+
+  <p class="note">참고용 정보이며 의료기기가 아닙니다 · 운세는 재미로</p>
+  <footer>© 2026 CRAFT Works (크래프트웍스) · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a></footer>
+</main>
+<script>
+/* 7. 안드로이드 기기면 Google Play 버튼을 위로, 강조색도 바꿈 (이동은 하지 않음) */
+(function () {
+  // 7-1. 사용자 기기 확인
+  if (!/Android/i.test(navigator.userAgent)) return;
+  var box = document.getElementById('btns');
+  var ios = document.getElementById('ios');
+  var and = document.getElementById('android');
+  // 7-2. 순서 바꾸기
+  box.insertBefore(and, ios);
+  // 7-3. 강조 버튼 바꾸기
+  and.className = 'btn main';
+  and.textContent = 'Google Play에서 무료로 받기';
+  ios.className = 'btn sub';
+  ios.textContent = 'App Store에서 받기';
+})();
+</script>
+</body>
+</html>
