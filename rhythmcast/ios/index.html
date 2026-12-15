@@ -40,7 +40,8 @@ h1{font-size:30px;margin:14px 0 4px}
 .chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
 .chips span{background:#fff;color:var(--accent);font-weight:800;font-size:15px;padding:6px 14px;border-radius:999px}
 /* 4. 미리 보기 그림 (버튼 아래) */
-.preview{width:86%;border-radius:20px;display:block;margin:20px auto 0}
+/* 1. 미리보기 이미지: 폭만 줄이고 높이는 원본 비율대로(height:auto) 맞춘다. height 속성(696) 때문에 찌그러지던 문제 수정 */
+.preview{width:86%;height:auto;border-radius:20px;display:block;margin:20px auto 0}
 /* 5. 다운로드 버튼 (기기에 맞는 버튼이 위로) */
 .btns{display:flex;flex-direction:column;gap:10px}
 .btn{display:block;padding:16px;border-radius:16px;font-size:18px;font-weight:800;text-decoration:none}
@@ -65,7 +66,7 @@ footer a{color:var(--muted)}
     <a class="btn sub" id="android" href="https://play.google.com/store/apps/details?id=com.rhythmforecast.app&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dpaid%26utm_campaign%3Dkr_2612%26utm_content%3Dlanding_ios">Google Play에서 받기</a>
   </div>
 
-  <img class="preview" src="preview.jpg" alt="결과는 날씨 아이콘으로, 이번 주 리듬 예보까지" width="640" height="696">
+  <img class="preview" src="preview.jpg" alt="결과는 날씨 아이콘으로, 이번 주 리듬 예보까지">
 
   <ul>
     <li>📱 회원가입 없이, 얼굴만 비추고 30초</li>
