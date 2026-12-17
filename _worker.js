@@ -53,6 +53,10 @@ const RC_APPLE_APP_ID = "BF552DR27K.com.rhythmforecast.app"; // Apple Team ID + 
 const RC_ANDROID_SHA256 = [
   // 테스트 키 (testing-signing.p12, alias testing)
   "5B:37:03:38:DB:E4:BC:33:E5:3C:E7:64:EA:06:00:95:A5:67:3F:88:C4:0B:FB:CE:91:5B:80:F8:55:F2:13:9B",
+  // Play 앱 서명 키 (Play 스토어에서 받은 앱. 2026-12-17 Play 생성 APK 버전 코드 30에서 apksigner 로 확인)
+  "66:78:F2:A8:E7:71:E9:4B:86:CB:30:64:2C:40:3F:0A:70:30:57:EF:E5:57:D7:00:93:32:AC:25:04:84:5E:43",
+  // 업로드 키 (맥 JOON-2 ~/rhythm-forecast-keys/upload-keystore.jks, alias upload. 직접 설치한 스토어 빌드용)
+  "81:38:63:78:E9:00:46:E8:8F:E5:0B:5C:C1:E8:42:11:5C:09:3D:71:52:EC:95:04:3B:C4:29:3B:44:03:F2:11",
 ];
 
 //      2-2-3. Android: /.well-known/assetlinks.json
