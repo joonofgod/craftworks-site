@@ -10,3 +10,12 @@
 새 앱을 추가할 때: 폴더를 만들고, `_worker.js`의 `APPS`에 폴더 이름을 넣고, Pages 프로젝트의 Custom domains에 `<앱>.craftworks.kr`을 추가한다.
 
 joonofgod.github.io 의 기존 방침·약관 페이지는 스토어에 연결돼 있으므로 지우지 않는다. 방침을 바꿀 때는 두 곳을 같이 고친다.
+
+## 사업자 정보 (2026-12-14~)
+
+모든 페이지는 이 정보로 통일한다. 바뀌면 `company/` 하단, `rhythmcast/index.html` 하단, 방침·약관(원본은 rhythm-forecast 저장소 `assets/data/legal.json`)을 같이 고친다.
+
+- 상호: 크래프트웍스(CRAFT Works), 대표 이원준(Wonjoon Lee)
+- 사업자등록번호: 258-09-03254
+- 주소: 인천광역시 부평구 배곶로81번길 7, 101호 (21450)
+- 전화: 010-8676-7357, 문의: support@craftworks.kr
