@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- craftworks.kr 사이트맵: 1. 회사 소개(한국어) 2. 회사 소개(영어) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://craftworks.kr/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://craftworks.kr/en/</loc><lastmod>2026-12-17</lastmod></url>
+</urlset>

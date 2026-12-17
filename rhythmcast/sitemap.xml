@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- rhythmcast.craftworks.kr 사이트맵: 1. 앱 안내 2. 개인정보처리방침(한/영) 3. 이용약관(한/영) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://rhythmcast.craftworks.kr/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://rhythmcast.craftworks.kr/privacy/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://rhythmcast.craftworks.kr/privacy/en/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://rhythmcast.craftworks.kr/terms/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://rhythmcast.craftworks.kr/terms/en/</loc><lastmod>2026-12-17</lastmod></url>
+</urlset>

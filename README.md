@@ -9,6 +9,11 @@
 
 새 앱을 추가할 때: 폴더를 만들고, `_worker.js`의 `APPS`에 폴더 이름을 넣고, Pages 프로젝트의 Custom domains에 `<앱>.craftworks.kr`을 추가한다.
 
+## 검색엔진(2026-12-17~)
+
+- 폴더마다 `robots.txt`, `sitemap.xml`이 있다. 페이지를 늘리면 사이트맵에도 넣는다.
+- 2026-11-30에 craftworks.kr에 잠깐 있던 `/privacy/` `/privacy/en/` `/terms/` `/terms/en/`는 `_worker.js`의 `LEGACY_REDIRECTS`로 rhythmcast.craftworks.kr에 301 이동한다(Search Console 404 대응). 주소를 옮길 때는 여기에 예전 주소를 넣는다.
+
 joonofgod.github.io 의 기존 방침·약관 페이지는 스토어에 연결돼 있으므로 지우지 않는다. 방침을 바꿀 때는 두 곳을 같이 고친다.
 
 ## 사업자 정보 (2026-12-14~)

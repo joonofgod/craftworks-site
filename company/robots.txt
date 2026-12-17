@@ -1,0 +1,8 @@
+# craftworks.kr 검색엔진 안내
+# 1. 모든 페이지 수집 허용
+# 2. 사이트맵 위치 안내 (리듬예보 페이지는 rhythmcast.craftworks.kr 사이트맵에 있음)
+User-agent: *
+Allow: /
+
+Sitemap: https://craftworks.kr/sitemap.xml
+Sitemap: https://rhythmcast.craftworks.kr/sitemap.xml
