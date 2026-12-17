@@ -9,6 +9,16 @@
 
 새 앱을 추가할 때: 폴더를 만들고, `_worker.js`의 `APPS`에 폴더 이름을 넣고, Pages 프로젝트의 Custom domains에 `<앱>.craftworks.kr`을 추가한다.
 
+## 리듬예보 공유 딥링크 (2026-12-17~)
+
+앱의 공유 문구에 `https://rhythmcast.craftworks.kr/open/<화면>` 링크가 들어간다(`condition`, `bio`, `fortune/rhythm|zodiac|animal`, 빈 값은 홈).
+
+- 앱이 깔린 폰은 링크를 누르면 앱이 바로 열린다. 확인 파일 두 개는 정적 파일이 아니라 `_worker.js`가 JSON으로 돌려준다.
+  - `/.well-known/assetlinks.json` (Android App Links): `RC_ANDROID_SHA256`에 테스트 키·업로드 키·Play 앱 서명 키 SHA-256
+  - `/.well-known/apple-app-site-association` (iOS Universal Links): `BF552DR27K.com.rhythmforecast.app`, `/open` 아래만
+- 앱이 없거나 앱 안 브라우저(카카오톡 등)라 앱이 안 열리면 `rhythmcast/open/index.html` 안내 페이지가 뜬다. 안드로이드는 intent 주소(앱 있으면 앱, 없으면 Play), 아이폰은 App Store로 한 번 자동 이동한다.
+- 서명 키가 바뀌거나 도메인을 바꾸면 rhythm-forecast 저장소(AndroidManifest.xml, Runner.entitlements, `AppConfig.linkHost`)도 같이 고친다.
+
 ## 검색엔진(2026-12-17~)
 
 - 폴더마다 `robots.txt`, `sitemap.xml`이 있다. 페이지를 늘리면 사이트맵에도 넣는다.

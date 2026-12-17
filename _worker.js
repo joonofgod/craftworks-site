@@ -6,6 +6,8 @@
  *   - www.craftworks.kr                  -> craftworks.kr 로 301 이동
  *   - <app>.craftworks.kr                -> <app>/ 폴더 (예: rhythmcast)
  * 그 밖에
+ *   - 리듬예보 공유 딥링크(2026-12-17): 앱 연결 확인 파일 2개를 JSON 으로 돌려주고,
+ *     /open, /open/... 주소는 모두 rhythmcast/open/index.html(스토어 안내 페이지)을 보여 준다.
  *   - 예전 주소(옮겨 간 방침·약관 페이지)는 새 주소로 301 이동해 검색엔진 404를 없앤다.
  *   - 없는 주소는 company/404.html 본문을 404 상태로 돌려준다.
  * </pre>
@@ -36,6 +38,65 @@ const LEGACY_REDIRECTS = new Map([
   ["/rhythmcast", "https://rhythmcast.craftworks.kr/"],
 ]);
 
+// 2-2. 리듬예보 공유 딥링크 (2026-12-17 JOON 요청)
+//      앱의 공유 문구에 https://rhythmcast.craftworks.kr/open/<화면> 링크가 들어간다.
+//      앱이 깔린 폰은 아래 두 파일로 "이 도메인의 /open 주소는 리듬예보 앱이 연다"를 확인하고 앱을 바로 연다.
+//      정적 파일 대신 워커에서 돌려주는 까닭: 확장자 없는 apple-app-site-association 도 반드시
+//      Content-Type: application/json 으로, 이동(redirect) 없이 200 으로 내보내야 하기 때문.
+//      2-2-1. 앱 정보
+const RC_PACKAGE = "com.rhythmforecast.app";
+const RC_APPLE_APP_ID = "BF552DR27K.com.rhythmforecast.app"; // Apple Team ID + 번들 ID
+
+//      2-2-2. Android 앱 서명 인증서 SHA-256 (설치된 앱의 서명이 이 중 하나와 같아야 App Links 가 확인됨)
+//             - 테스트 키: 저장소 rhythm-forecast 의 android/app/testing-signing.p12 (테스트 APK, latest-build)
+//             - 업로드 키·Play 앱 서명 키: 스토어 빌드용 (Play 에서 받은 앱은 Play 앱 서명 키로 서명됨)
+const RC_ANDROID_SHA256 = [
+  // 테스트 키 (testing-signing.p12, alias testing)
+  "5B:37:03:38:DB:E4:BC:33:E5:3C:E7:64:EA:06:00:95:A5:67:3F:88:C4:0B:FB:CE:91:5B:80:F8:55:F2:13:9B",
+];
+
+//      2-2-3. Android: /.well-known/assetlinks.json
+const RC_ASSETLINKS = [
+  {
+    relation: ["delegate_permission/common.handle_all_urls"],
+    target: { namespace: "android_app", package_name: RC_PACKAGE, sha256_cert_fingerprints: RC_ANDROID_SHA256 },
+  },
+];
+
+//      2-2-4. iOS: /.well-known/apple-app-site-association
+//             components 는 iOS 13+, appID/paths 는 그보다 오래된 iOS 용 (둘 다 /open 아래만)
+const RC_AASA = {
+  applinks: {
+    apps: [],
+    details: [
+      {
+        appIDs: [RC_APPLE_APP_ID],
+        components: [{ "/": "/open" }, { "/": "/open/*" }],
+        appID: RC_APPLE_APP_ID,
+        paths: ["/open", "/open/*"],
+      },
+    ],
+  },
+};
+
+/**
+ * @description
+ * <pre>
+ * 객체를 JSON 응답(200, application/json)으로 만든다. 캐시는 1시간.
+ * </pre>
+ * @Method : json
+ * @author : leewonjoon <support@craftworks.kr>
+ * @date : 2026.12.17
+ * @param body 보낼 객체
+ * @return JSON 응답
+ **/
+function json(body) {
+  return new Response(JSON.stringify(body, null, 2), {
+    status: 200,
+    headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=3600" },
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -51,6 +112,22 @@ export default {
     const sub = host.endsWith(".craftworks.kr") ? host.slice(0, -".craftworks.kr".length) : "";
     const folder = APPS.has(sub) ? sub : "company";
     const prefix = "/" + folder;
+
+    // 4-1. 리듬예보 도메인: 공유 딥링크 확인 파일과 /open 안내 페이지
+    if (folder === "rhythmcast") {
+      // 4-1-1. 앱 연결 확인 파일 (끝 슬래시 없는 정확한 주소만)
+      if (url.pathname === "/.well-known/assetlinks.json") return json(RC_ASSETLINKS);
+      if (url.pathname === "/.well-known/apple-app-site-association" || url.pathname === "/apple-app-site-association") {
+        return json(RC_AASA);
+      }
+      // 4-1-2. /open, /open/<화면>/... 은 모두 같은 안내 페이지 (화면 경로는 페이지 스크립트가 주소에서 읽음)
+      if (url.pathname === "/open" || url.pathname.startsWith("/open/")) {
+        const page = await env.ASSETS.fetch(new Request(new URL("/rhythmcast/open/", url), request));
+        const h = new Headers(page.headers);
+        h.set("Content-Type", "text/html; charset=utf-8");
+        return new Response(page.body, { status: page.status, headers: h });
+      }
+    }
 
     // 5. 회사 도메인에서만 예전 주소를 새 주소로 이동시킨다
     if (folder === "company") {
