@@ -101,6 +101,71 @@ function json(body) {
   });
 }
 
+/**
+ * @description
+ * <pre>
+ * 공유 딥링크(/open/<화면>) 링크 미리보기 카드 문구와 그림 (2026-12-18 JOON 요청).
+ * 카카오톡·메시지에 링크를 붙여 넣으면 이 페이지의 og 태그로 미리보기 카드를 만든다.
+ * 화면마다 다른 카드가 뜨도록 경로 첫 칸(condition / bio / fortune)으로 고른다. 그 밖은 home.
+ * 그림은 rhythmcast/og/*.jpg (1200×630, 카톡 가로 카드에 잘리지 않는 비율).
+ * 그림 주소 끝의 ?v= 값은 카톡 미리보기 저장(캐시)을 새로 받게 하려고 붙인다. 그림을 바꾸면 값을 올린다.
+ * </pre>
+ * @Method : OG_CARDS
+ * @author : leewonjoon (CRAFT Works 문의 메일)
+ * @date : 2026.12.18
+ **/
+const OG_VERSION = "2";
+const OG_CARDS = {
+  home: {
+    title: "친구가 리듬예보를 보냈어요",
+    desc: "오늘 내 몸의 날씨, 카메라로 30초. 컨디션 · 바이오 예보 · 운세, 회원가입 없이 무료.",
+  },
+  condition: {
+    title: "친구가 오늘의 컨디션을 보냈어요",
+    desc: "내 컨디션은 맑음일까, 흐림일까? 얼굴만 비추면 30초, 회원가입 없이 무료.",
+  },
+  bio: {
+    title: "친구가 바이오 예보를 보냈어요",
+    desc: "이번 주 내 리듬 예보는? 신체 · 감성 · 지성 리듬을 날씨처럼 알려 드려요.",
+  },
+  fortune: {
+    title: "친구가 오늘의 운세를 보냈어요",
+    desc: "오늘 나의 운세, 같이 볼래요? 리듬 · 별자리 · 띠로 보는 오늘의 운세.",
+  },
+};
+
+/**
+ * @description
+ * <pre>
+ * /open 안내 페이지 HTML 의 제목·og 태그를 경로에 맞는 카드로 바꿔 준다.
+ * </pre>
+ * @Method : withOgCard
+ * @author : leewonjoon (CRAFT Works 문의 메일)
+ * @date : 2026.12.18
+ * @param res 안내 페이지 응답
+ * @param url 요청 주소 (/open/<화면>/...)
+ * @return og 태그를 바꾼 응답
+ **/
+function withOgCard(res, url) {
+  // 1. 경로 첫 칸으로 카드 고르기 (/open/fortune/zodiac → fortune, 모르는 값·빈 값 → home)
+  const first = url.pathname.replace(/^\/open\/?/, "").split("/")[0];
+  const key = Object.prototype.hasOwnProperty.call(OG_CARDS, first) ? first : "home";
+  const card = OG_CARDS[key];
+  const image = "https://" + url.hostname + "/og/" + key + ".jpg?v=" + OG_VERSION;
+  const pageUrl = "https://" + url.hostname + url.pathname;
+
+  // 2. 바꿀 태그: <title>, og:title, og:description, og:image, og:url (description 은 검색용 설명도 함께)
+  const setContent = (value) => ({ element(el) { el.setAttribute("content", value); } });
+  return new HTMLRewriter()
+    .on("title", { element(el) { el.setInnerContent(card.title + " - 리듬예보"); } })
+    .on('meta[property="og:title"]', setContent(card.title))
+    .on('meta[property="og:description"]', setContent(card.desc))
+    .on('meta[name="description"]', setContent(card.desc))
+    .on('meta[property="og:image"]', setContent(image))
+    .on('meta[property="og:url"]', setContent(pageUrl))
+    .transform(res);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -129,7 +194,8 @@ export default {
         const page = await env.ASSETS.fetch(new Request(new URL("/rhythmcast/open/", url), request));
         const h = new Headers(page.headers);
         h.set("Content-Type", "text/html; charset=utf-8");
-        return new Response(page.body, { status: page.status, headers: h });
+        // 4-1-3. 링크 미리보기 카드(og 태그)를 화면별로 바꿔서 돌려줌 (2026-12-18)
+        return withOgCard(new Response(page.body, { status: page.status, headers: h }), url);
       }
     }
 
