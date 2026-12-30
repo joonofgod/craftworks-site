@@ -1,0 +1,63 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>신고 처리</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="description" content="신고 메일에서 여는 화면"><style>
+:root{--bg:#F2FAF8;--card:#FFFFFF;--text:#23282B;--muted:#5B666C;--accent:#0F6B5C;--line:#D5EBE6}
+@media (prefers-color-scheme:dark){:root{--bg:#14191A;--card:#1D2425;--text:#EDF2F2;--muted:#A5B1B5;--accent:#8FE3D3;--line:#2E3A3B}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+header{margin-bottom:24px}header a{color:var(--text);text-decoration:none;font-weight:700;font-size:18px}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px}
+h1{font-size:24px;line-height:1.4;margin:0 0 16px}h2{font-size:18px;margin:28px 0 8px}
+p{margin:8px 0}ul,ol{margin:4px 0 8px;padding-left:20px}a{color:var(--accent)}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
+.links a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin:10px 0;text-decoration:none;font-weight:600}
+</style></head><body><main>
+<header><a href="/">FableWith 페이블위드</a></header>
+<article><h1>신고 처리</h1>
+<style>#act button{display:block;width:100%;margin:10px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-weight:600;text-align:left;cursor:pointer}#act small{display:block;font-weight:400;color:var(--muted)}#act button:disabled{opacity:.5}blockquote{margin:12px 0;padding:14px 16px;border-radius:12px;background:var(--bg);white-space:pre-wrap}</style>
+<div id="out" aria-live="polite"><p>신고를 불러오고 있어요.</p></div>
+<div id="act" hidden>
+<button data-act="hide">가린 채 끝내기<small>두 사람 모두에게 "신고된 메시지"로 남고, 글 내용은 서버에서 지워요. 되돌릴 수 없어요.</small></button>
+<button data-act="ok">문제없음<small>쓴 사람에게는 글이 다시 보이고, 신고한 사람에게는 계속 가려져요.</small></button>
+<button data-act="stop">이용 멈추기<small>글을 가리고, 쓴 사람의 공유를 모두 끊어요. 다시 로그인하지 못해요.</small></button>
+</div>
+<noscript><p>자바스크립트를 켜야 볼 수 있어요.</p></noscript>
+<script>
+const out = document.getElementById('out'), act = document.getElementById('act'), token = location.hash.slice(1);
+const done = { ok: '문제없음으로 끝냈어요.', hide: '글을 가린 채 끝냈어요.', stop: '이용을 멈췄어요.' };
+const sure = { hide: '글 내용을 지우고 가린 채 끝낼까요? 되돌릴 수 없어요.', ok: '문제없음으로 끝낼까요?', stop: '이 사람의 이용을 멈출까요? 공유가 모두 끊기고 다시 로그인하지 못해요.' };
+const add = (tag, text) => { const e = document.createElement(tag); e.textContent = text; out.append(e); return e; };
+function show(r) {
+  out.replaceChildren();
+  act.hidden = r.state !== 'open';
+  if (r.state === 'open') {
+    add('blockquote', r.body);
+    add('p', '이유: ' + r.why);
+    add('p', '쓴 사람: ' + r.name + (r.count > 1 ? ' (신고받은 글 ' + r.count + '개)' : ''));
+    add('p', '신고한 때: ' + r.at);
+  } else if (r.state === 'closed') {
+    add('p', done[r.result]);
+    if (r.mail) {
+      const m = add('p', '약관에 따라 이유를 이메일로 알려 주세요: '), a = document.createElement('a');
+      a.href = 'mailto:' + r.mail; a.textContent = r.mail; m.append(a);
+    }
+  } else add('p', '신고를 찾을 수 없어요. 주소가 잘렸거나 이미 지워진 글이에요.');
+}
+async function call(body) {
+  const r = await fetch('https://ojajygpyxpxptookpqsp.supabase.co/functions/v1/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, ...body }) });
+  if (!r.ok) throw new Error(r.status);
+  show(await r.json());
+}
+const failed = () => { add('p', '서버에 연결하지 못했어요. 잠시 뒤 새로 고쳐 주세요.'); };
+act.addEventListener('click', async (e) => {
+  const b = e.target.closest('button');
+  if (!b || !confirm(sure[b.dataset.act])) return;
+  const all = act.querySelectorAll('button');
+  all.forEach((x) => { x.disabled = true; });
+  try { await call({ act: b.dataset.act }); } catch { failed(); }
+  all.forEach((x) => { x.disabled = false; });
+});
+token ? call({}).catch(failed) : show({ state: 'none' });
+</script>
+</article>
+<footer>운영: 크래프트웍스(CRAFT Works) · 대표 이원준 · 사업자등록번호 258-09-03254<br>인천광역시 부평구 배곶로81번길 7, 101호 (21450) · 010-8676-7357<br>© 2026 <a href="https://craftworks.kr/" style="color:inherit">CRAFT Works (크래프트웍스)</a> · <!--email_off-->support@craftworks.kr<!--/email_off--></footer>
+</main></body></html>
