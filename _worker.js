@@ -4,7 +4,7 @@
  * Cloudflare Pages 프로젝트 하나로 여러 도메인을 서비스하는 라우팅 워커.
  *   - craftworks.kr / *.pages.dev        -> company/ 폴더
  *   - www.craftworks.kr                  -> craftworks.kr 로 301 이동
- *   - <app>.craftworks.kr                -> <app>/ 폴더 (예: rhythmcast)
+ *   - <app>.craftworks.kr                -> <app>/ 폴더 (예: rhythmcast, fablewith)
  * 그 밖에
  *   - 리듬예보 공유 딥링크(2026-12-17): 앱 연결 확인 파일 2개를 JSON 으로 돌려주고,
  *     /open, /open/... 주소는 모두 rhythmcast/open/index.html(스토어 안내 페이지)을 보여 준다.
@@ -20,7 +20,7 @@
  **/
 
 // 1. 하위 도메인으로 서비스하는 앱 폴더 목록 (폴더 이름 = 하위 도메인 이름)
-const APPS = new Set(["rhythmcast"]);
+const APPS = new Set(["rhythmcast", "fablewith"]);
 
 // 2. craftworks.kr 에 잠깐(2026-11-30) 있다가 rhythmcast.craftworks.kr 로 옮긴 페이지들.
 //    Google 이 예전 주소를 기억하고 404 로 보고하므로 새 주소로 영구 이동(301)시킨다.
@@ -36,6 +36,7 @@ const LEGACY_REDIRECTS = new Map([
   ["/terms/en/index.html", "https://rhythmcast.craftworks.kr/terms/en/"],
   // 2-1. 앱 이름 폴더로 들어온 주소 (예: craftworks.kr/rhythmcast/) 는 앱 도메인 첫 화면으로
   ["/rhythmcast", "https://rhythmcast.craftworks.kr/"],
+  ["/fablewith", "https://fablewith.craftworks.kr/"],
 ]);
 
 // 2-2. 리듬예보 공유 딥링크 (2026-12-17 JOON 요청)

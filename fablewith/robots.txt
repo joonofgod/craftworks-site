@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fablewith.craftworks.kr/sitemap.xml
